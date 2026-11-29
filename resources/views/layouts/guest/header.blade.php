@@ -22,8 +22,27 @@
                 </div>
             </div>
             <a href="{{ route('home') }}#contact" class="nav-item nav-link">Contact</a>
-            <a href="{{ route('register') }}" class="nav-item nav-link {{ request()->routeIs('register') ? 'active' : '' }}">Register</a>
+            @guest
+                <a href="{{ route('register') }}" class="nav-item nav-link {{ request()->routeIs('register') ? 'active' : '' }}">Register</a>
+            @endguest
         </div>
-        <a href="{{ route('auth.index') }}" class="btn btn-primary py-2 px-4">Login</a>
+
+        @if(Auth::check())
+            <div class="d-flex align-items-center gap-2">
+                <span class="text-white fw-bold">
+                    {{ Auth::user()->name }}
+                    <span class="badge bg-primary ms-1">{{ Auth::user()->role }}</span>
+                </span>
+                @if(Auth::user()->role === 'Admin')
+                    <a href="{{ route('dashboard') }}" class="btn btn-outline-light btn-sm py-2 px-3">Dashboard</a>
+                @endif
+                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-danger py-2 px-3">Logout</button>
+                </form>
+            </div>
+        @else
+            <a href="{{ route('auth.index') }}" class="btn btn-primary py-2 px-4">Login</a>
+        @endif
     </div>
 </nav>
