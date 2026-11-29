@@ -10,6 +10,7 @@ use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KurirController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/home', function () {
@@ -46,31 +47,42 @@ Route::get('/matakuliah/{param1}', [MatakuliahController::class, 'show']);
 
 Route::post('/question', [QuestionController::class, 'store'])->name('question.store');
 
-Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
-Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+// Halaman yang wajib login (Middleware CheckIsLogin)
+Route::group(['middleware' => ['checkislogin']], function () {
 
-// Route Group Admin
-Route::prefix('admin')->group(function () {
-    Route::resource('pelanggan', PelangganController::class);
-    Route::resource('menu', MenuController::class);
-    Route::resource('kategori', KategoriController::class);
-    Route::resource('kurir', KurirController::class);
-    Route::resource('user', UserController::class);
-    Route::get('/pesanan', [AdminController::class, 'index']);
-    Route::get('/laporan', [AdminController::class, 'index']);
-    Route::get('/pengaturan', [AdminController::class, 'index']);
+    // Halaman khusus role Admin (Middleware CheckRole)
+    Route::group(['middleware' => ['checkrole:Admin']], function () {
+        Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+        Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+
+        // Route Group Admin
+        Route::prefix('admin')->group(function () {
+            Route::resource('pelanggan', PelangganController::class);
+            Route::resource('menu', MenuController::class);
+            Route::resource('kategori', KategoriController::class);
+            Route::resource('kurir', KurirController::class);
+            Route::resource('user', UserController::class);
+            Route::get('/pesanan', [AdminController::class, 'index']);
+            Route::get('/laporan', [AdminController::class, 'index']);
+            Route::get('/pengaturan', [AdminController::class, 'index']);
+        });
+    });
+
 });
 
-// Route Standar
-Route::resource('pelanggan', PelangganController::class);
-Route::resource('menu', MenuController::class);
-Route::resource('kategori', KategoriController::class);
-Route::resource('kurir', KurirController::class);
-Route::resource('user', UserController::class);
+// Halaman Publik / Guest
+Route::get('/', [GuestController::class, 'home'])->name('home');
+Route::get('/guest', [GuestController::class, 'home'])->name('guest.home');
 
-// Route Guest & Auth
-Route::get('/', [GuestController::class, 'home'])->name('guest.home');
-Route::get('/guest', [GuestController::class, 'home']);
-Route::get('/auth', [GuestController::class, 'loginForm'])->name('guest.login')->name('auth.index');
-Route::post('/auth', [GuestController::class, 'loginProcess'])->name('guest.login.process');
-Route::get('/register', [GuestController::class, 'registerForm'])->name('guest.register');
+// Authentication (Login, Register, Lupa Password, Logout)
+Route::get('/auth', [AuthController::class, 'index'])->name('auth.index');
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::post('/auth', [AuthController::class, 'login'])->name('auth.login');
+
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.process');
+
+Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.update');
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
