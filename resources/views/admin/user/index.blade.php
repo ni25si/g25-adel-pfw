@@ -27,6 +27,7 @@
                 <th class="border-gray-200 text-dark">NAME</th>
                 <th class="border-gray-200 text-dark">EMAIL</th>
                 <th class="border-gray-200 text-dark">PASSWORD</th>
+                <th class="border-gray-200 text-dark">ROLE</th>
                 <th class="border-gray-200 text-dark">ACTION</th>
             </tr>
         </thead>
@@ -36,6 +37,7 @@
                     <td class="text-dark fw-bold">{{ $item->name }}</td>
                     <td class="text-dark">{{ $item->email }}</td>
                     <td class="text-dark">{{ $item->password }}</td>
+                    <td class="text-dark">{{ $item->role }}</td>
                     <td>
                         <a href="{{ route('user.edit', $item->id) }}" class="btn btn-sm btn-warning text-white me-1">
                             <i class="fas fa-edit me-1"></i> Edit

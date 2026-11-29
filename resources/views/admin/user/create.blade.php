@@ -58,6 +58,19 @@
                                 type="password" placeholder="Ulangi password">
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="role">Role</label>
+                            <select class="form-select @error('role') is-invalid @enderror" id="role" name="role">
+                                <option value="">-- Pilih Role --</option>
+                                <option value="Admin" {{ old('role') == 'Admin' ? 'selected' : '' }}>Admin</option>
+                                <option value="Pelanggan" {{ old('role') == 'Pelanggan' ? 'selected' : '' }}>Pelanggan</option>
+                            </select>
+                            @error('role')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
                     <div class="mt-3">
                         <button class="btn btn-gray-800 mt-2 animate-up-2" type="submit">Simpan</button>
                         <a href="{{ route('user.index') }}" class="btn btn-light mt-2">Batal</a>

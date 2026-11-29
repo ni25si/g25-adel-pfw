@@ -25,11 +25,13 @@ class UserController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
+            'role' => 'required|in:Admin,Pelanggan',
         ]);
 
         $data['name'] = $request->name;
         $data['email'] = $request->email;
         $data['password'] = Hash::make($request->password);
+        $data['role'] = $request->role;
 
         User::create($data);
 
@@ -53,10 +55,12 @@ class UserController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email,' . $id,
             'password' => 'nullable|min:8|confirmed',
+            'role' => 'required|in:Admin,Pelanggan',
         ]);
 
         $data['name'] = $request->name;
         $data['email'] = $request->email;
+        $data['role'] = $request->role;
 
         if ($request->filled('password')) {
             $data['password'] = Hash::make($request->password);
