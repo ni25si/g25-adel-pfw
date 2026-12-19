@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Pelanggan;
+use App\Notifications\WelcomeUser;
+
 class PelangganController extends Controller
 {
     /**
@@ -11,9 +13,10 @@ class PelangganController extends Controller
      */
     public function index()
     {
-		$data['dataPelanggan'] = Pelanggan::all();
-		return view('admin.pelanggan.index',$data);
+        $data['dataPelanggan'] = Pelanggan::all();
+        return view('admin.pelanggan.index', $data);
     }
+
     /**
      * Show the form for creating a new resource.
      */
@@ -26,20 +29,24 @@ class PelangganController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-{
-    //dd($request->all());
-
+    {
         $data['first_name'] = $request->first_name;
-		$data['last_name'] = $request->last_name;
-		$data['birthday'] = $request->birthday;
-		$data['gender'] = $request->gender;
-		$data['email'] = $request->email;
-		$data['phone'] = $request->phone;
-		
-		Pelanggan::create($data);
-		
-		return redirect()->route('pelanggan.index')->with('success','Penambahan Data Berhasil!');
-}
+        $data['last_name']  = $request->last_name;
+        $data['birthday']   = $request->birthday;
+        $data['gender']     = $request->gender;
+        $data['email']      = $request->email;
+        $data['phone']      = $request->phone;
+
+        /** Simpan ke $pelanggan */
+        $pelanggan = Pelanggan::create($data);
+
+        // Kirim notifikasi ke pelanggan baru
+        if ($pelanggan->email) {
+            $pelanggan->notify(new WelcomeUser());
+        }
+
+        return redirect()->route('pelanggan.index')->with('success', 'Penambahan Data Berhasil!');
+    }
 
     /**
      * Display the specified resource.
@@ -75,6 +82,7 @@ class PelangganController extends Controller
 
         return redirect()->route('pelanggan.index')->with('success', 'Perubahan Data Berhasil!');
     }
+
     /**
      * Remove the specified resource from storage.
      */
