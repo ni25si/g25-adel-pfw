@@ -20,7 +20,7 @@
 
         <!-- Kartu Form Warna Gelap Theme Laperin -->
         <div class="card text-white border-0 shadow p-4" style="background-color: #262f3d !important; border-radius: 12px;">
-            <form action="{{ route('menu.update', $menu->id_menu) }}" method="POST">
+            <form action="{{ route('menu.update', $menu->id_menu) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
@@ -68,6 +68,33 @@
                     <label class="form-label text-white fw-semibold">Deskripsi</label>
                     <textarea name="deskripsi" class="form-control bg-dark text-white border-secondary @error('deskripsi') is-invalid @enderror" rows="3">{{ old('deskripsi', $menu->deskripsi) }}</textarea>
                     @error('deskripsi')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <!-- Preview Gambar Saat Ini -->
+                <div class="mb-3">
+                    <label class="form-label text-white fw-semibold">Gambar Saat Ini</label>
+                    @if($menu->images->count() > 0)
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach($menu->images as $img)
+                                <img src="{{ asset('storage/' . $img->image_path) }}" alt="{{ $menu->nama_menu }}" class="rounded border border-secondary" style="width: 90px; height: 90px; object-fit: cover;">
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="text-white-50 mb-0 small">Belum ada gambar untuk menu ini.</p>
+                    @endif
+                </div>
+
+                <!-- Upload Tambahan Gambar -->
+                <div class="mb-3">
+                    <label class="form-label text-white fw-semibold">Tambah Gambar Baru (Bisa pilih lebih dari 1)</label>
+                    <input type="file" name="images[]" class="form-control bg-dark text-white border-secondary @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror" accept="image/*" multiple>
+                    <small class="text-white-50">Kosongkan jika tidak ingin menambah gambar. Format: jpg, jpeg, png, webp. Maksimal 2MB per file.</small>
+                    @error('images')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    @error('images.*')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>

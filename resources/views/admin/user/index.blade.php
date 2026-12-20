@@ -24,9 +24,9 @@
     <table class="table table-hover align-items-center">
         <thead>
             <tr>
+                <th class="border-gray-200 text-dark">FOTO</th>
                 <th class="border-gray-200 text-dark">NAME</th>
                 <th class="border-gray-200 text-dark">EMAIL</th>
-                <th class="border-gray-200 text-dark">PASSWORD</th>
                 <th class="border-gray-200 text-dark">ROLE</th>
                 <th class="border-gray-200 text-dark">ACTION</th>
             </tr>
@@ -34,9 +34,16 @@
         <tbody>
             @foreach ($dataUser as $item)
                 <tr>
+                    <td>
+                        @if ($item->photo)
+                            <img src="{{ asset('storage/' . $item->photo) }}" alt="Foto {{ $item->name }}"
+                                class="rounded-circle" style="width: 48px; height: 48px; object-fit: cover;">
+                        @else
+                            <span class="text-muted">-</span>
+                        @endif
+                    </td>
                     <td class="text-dark fw-bold">{{ $item->name }}</td>
                     <td class="text-dark">{{ $item->email }}</td>
-                    <td class="text-dark">{{ $item->password }}</td>
                     <td class="text-dark">{{ $item->role }}</td>
                     <td>
                         <a href="{{ route('user.edit', $item->id) }}" class="btn btn-sm btn-warning text-white me-1">

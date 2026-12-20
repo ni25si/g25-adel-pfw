@@ -23,7 +23,8 @@
                     </div>
                 @endif
 
-                <form action="{{ route('user.store') }}" method="POST">
+                {{-- enctype wajib ada supaya file bisa dikirim ke server --}}
+                <form action="{{ route('user.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="row">
                         <div class="col-md-6 mb-3">
@@ -71,6 +72,20 @@
                             @enderror
                         </div>
                     </div>
+
+                    {{-- Upload Single File: foto profil --}}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="photo">Foto Profil (Opsional)</label>
+                            <input class="form-control @error('photo') is-invalid @enderror" id="photo" name="photo"
+                                type="file" accept="image/png, image/jpeg">
+                            @error('photo')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <small class="text-muted">Format JPG/PNG, maksimal 2 MB.</small>
+                        </div>
+                    </div>
+
                     <div class="mt-3">
                         <button class="btn btn-gray-800 mt-2 animate-up-2" type="submit">Simpan</button>
                         <a href="{{ route('user.index') }}" class="btn btn-light mt-2">Batal</a>

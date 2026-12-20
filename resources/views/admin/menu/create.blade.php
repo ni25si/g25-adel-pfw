@@ -20,7 +20,7 @@
 
         <!-- Kartu Form Warna Gelap Theme Laperin -->
         <div class="card text-white border-0 shadow p-4" style="background-color: #262f3d !important; border-radius: 12px;">
-            <form action="{{ route('menu.store') }}" method="POST">
+            <form action="{{ route('menu.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="mb-3">
@@ -67,6 +67,18 @@
                     <label class="form-label text-white fw-semibold">Deskripsi</label>
                     <textarea name="deskripsi" class="form-control bg-dark text-white border-secondary @error('deskripsi') is-invalid @enderror" rows="3" placeholder="Pedas manis gurih...">{{ old('deskripsi') }}</textarea>
                     @error('deskripsi')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-white fw-semibold">Gambar Menu (Bisa pilih lebih dari 1)</label>
+                    <input type="file" name="images[]" class="form-control bg-dark text-white border-secondary @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror" accept="image/*" multiple>
+                    <small class="text-white-50">Format: jpg, jpeg, png, webp. Maksimal 2MB per file.</small>
+                    @error('images')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    @error('images.*')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
